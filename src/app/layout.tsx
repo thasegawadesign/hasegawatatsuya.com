@@ -20,7 +20,7 @@ import Script from "next/script";
 
 const TITLE = "長谷川 達也 | ポートフォリオ";
 const DESCRIPTION =
-  "Webデザイナー、フロントエンドエンジニア 長谷川 達也のポートフォリオです。何度でも触れたくなるインターフェイスをデザイン・実装することに喜びを感じます。書いたコードが手触りに変わる感動が、学び始めた日からの原動力です。";
+  "Webデザイナー、フロントエンドエンジニア 長谷川 達也のポートフォリオです。何度でも触れたくなるインタフェースを探求しています。指先から生まれたものが手触りに変わる感動が、学び始めた日からの原動力です。";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: TITLE,
