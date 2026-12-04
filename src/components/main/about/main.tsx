@@ -344,7 +344,7 @@ export default function Main() {
             <br />
             社会と情報空間の
             <br className={smBr} />
-            <PlayfulText text="インターフェイス" variant="join" />
+            <PlayfulText text="インタフェース" variant="join" />
             です。
             <br />
             その内部構造は
@@ -374,7 +374,7 @@ export default function Main() {
             <br className={wideBr} />
             新しい
             <br className={smBr} />
-            <PlayfulText text="ヒューマンインターフェイス" variant="respond" />
+            <PlayfulText text="ヒューマンインタフェース" variant="respond" />
             への
             <br />
             応用も視野に入れています。

@@ -203,20 +203,15 @@ export default function Main() {
             <br className={clsx(desktopBr)} />
             何度でも触れたくなる
             <br className={mobileBr} />
-            インターフェイスを
-            <br className={mobileBr} />
-            デザイン・実装することに
-            <br className={mobileBr} />
-            喜びを感じます。
+            インタフェースを探求しています。
             <br className={mobileBr} />
             <br className={clsx(desktopBr)} />
-            書いたコードが
+            指先から生まれたものが
             <br className={mobileBr} />
             手触りに変わる感動が、
             <br className={mobileBr} />
-            学び始めた日からの
-            <br className={mobileBr} />
-            原動力です。
+            <br className={clsx(desktopBr)} />
+            学び始めた日からの原動力です。
             <PlayfulText
               text="インタラクション大好き。"
               variant="lift"
