@@ -297,9 +297,7 @@ export default function Main() {
             <PlayfulText text="モノづくり" variant="carve" />
             の
             <PlayfulText text="達人" variant="strike" />
-            になることが
-            <br className={smBr} />
-            目標です。
+            に成ります。
           </p>
           <p ref={valueRef} className={clsx(description)}>
             <PlayfulText text="インタラクティブなWeb空間" variant="web" />
