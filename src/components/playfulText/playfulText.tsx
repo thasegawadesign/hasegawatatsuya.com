@@ -206,18 +206,21 @@ const RESPOND_RANGE_EM = 4;
 const RESPOND_WINDOW_MS = 260;
 const RESPOND_TRAVEL_EM = 1.6;
 const RESPOND_BIAS = 1.5;
-const DELIVER_SPRING = { tension: 320, friction: 16 };
-const DELIVER_STAGGER_MS = 45;
-const DELIVER_TAP_MS = 90;
-const DELIVER_RELEASE_MS = 150;
-const DELIVER_DIP_EM = 0.18;
-const DELIVER_PRESS = 0.86;
-const DELIVER_RISE_EM = 0.18;
-const DELIVER_CARRY_EM = 0.08;
-const DELIVER_TILT_DEG = 8;
-const DELIVER_ARRIVE_RISE = 1.6;
-const DELIVER_ARRIVE_SCALE = 1.3;
-const DELIVER_ARRIVE_MS = 260;
+const DELIVER_SPRING = { tension: 300, friction: 15 };
+const DELIVER_STAGGER_MS = 42;
+const DELIVER_SINK_MS = 150;
+const DELIVER_HOLD_MS = 190;
+const DELIVER_SINK = 0.2;
+const DELIVER_SINK_FLOOR = 0.35;
+const DELIVER_SINK_RADIUS_EM = 2.4;
+const DELIVER_GATHER_EM = 0.07;
+const DELIVER_DIP_EM = 0.1;
+const DELIVER_SWELL = 0.42;
+const DELIVER_SWELL_FLOOR = 0.6;
+const DELIVER_SWELL_FALLOFF = 0.35;
+const DELIVER_SPREAD_EM = 0.16;
+const DELIVER_RISE_EM = 0.12;
+const DELIVER_TILT_DEG = 5;
 const NOD_DIP_EM = 0.22;
 const NOD_BEAT_MS = 150;
 const SHAKE_REACH_EM = 0.18;
@@ -529,6 +532,7 @@ export default function PlayfulText({ text, variant, className, autoPlayDelay }:
   const armedRef = useRef(false);
   const pressingRef = useRef(false);
   const reboundAtRef = useRef(0);
+  const sunkAtRef = useRef(0);
   const flinchRef = useRef<number[]>([]);
   const startledUntilRef = useRef(0);
   const lastPointerRef = useRef<{ x: number; y: number; time: number } | null>(null);
@@ -1315,58 +1319,58 @@ export default function PlayfulText({ text, variant, className, autoPlayDelay }:
     }, CUSHION_HOLD_MS);
   };
 
-  const deliver = (from: number) => {
+  const vanish = (centers: number[], fontSize: number, clientX: number) =>
+    centers.map((cx) => Math.max(-1, Math.min(1, (cx - clientX) / fontSize)));
+
+  const recede = (clientX: number) => {
     const measured = measure();
     if (!measured) return;
-    const { fontSize } = measured;
-    busyRef.current = true;
-    clearTimers();
-    const last = chars.length - 1;
-    for (let i = from; i <= last; i++) {
-      const at = (i - from) * DELIVER_STAGGER_MS;
-      const arrived = i === last;
-      later(() => {
-        springsRef.current[i]?.start({
-          x: 0,
-          y: fontSize * DELIVER_DIP_EM,
-          rotation: 0,
-          scale: DELIVER_PRESS,
-        });
-      }, at);
-      later(() => {
-        springsRef.current[i]?.start(
-          arrived
-            ? {
-                x: 0,
-                y: -fontSize * DELIVER_RISE_EM * DELIVER_ARRIVE_RISE,
-                rotation: tilts[i] * DELIVER_TILT_DEG,
-                scale: DELIVER_ARRIVE_SCALE,
-              }
-            : {
-                x: fontSize * DELIVER_CARRY_EM,
-                y: -fontSize * DELIVER_RISE_EM,
-                rotation: tilts[i] * DELIVER_TILT_DEG,
-                scale: 1,
-              },
-        );
-      }, at + DELIVER_TAP_MS);
-      later(
-        () => springsRef.current[i]?.start(REST),
-        at + DELIVER_TAP_MS + (arrived ? DELIVER_ARRIVE_MS : DELIVER_RELEASE_MS),
-      );
-    }
-    later(
-      () => {
-        busyRef.current = false;
-      },
-      (last - from) * DELIVER_STAGGER_MS + DELIVER_TAP_MS + DELIVER_ARRIVE_MS,
-    );
+    const { fontSize, centers } = measured;
+    const radius = fontSize * DELIVER_SINK_RADIUS_EM;
+    const away = vanish(centers, fontSize, clientX);
+    centers.forEach((cx, i) => {
+      const dx = (clientX - cx) / radius;
+      const influence = Math.exp(-dx * dx);
+      const depth = DELIVER_SINK_FLOOR + (1 - DELIVER_SINK_FLOOR) * influence;
+      springsRef.current[i]?.start({
+        x: -away[i] * depth * fontSize * DELIVER_GATHER_EM,
+        y: influence * fontSize * DELIVER_DIP_EM,
+        rotation: 0,
+        scale: 1 - depth * DELIVER_SINK,
+      });
+    });
   };
 
-  const deliverFrom = (clientX: number) => {
+  const deliver = (clientX: number, sunkFor = 0) => {
     const measured = measure();
     if (!measured) return;
-    deliver(nearestIndex(measured.centers, clientX));
+    const { fontSize, centers } = measured;
+    busyRef.current = true;
+    clearTimers();
+    recede(clientX);
+    const from = nearestIndex(centers, clientX);
+    const away = vanish(centers, fontSize, clientX);
+    const sink = Math.max(0, DELIVER_SINK_MS - sunkFor);
+    let end = 0;
+    centers.forEach((_, i) => {
+      const steps = Math.abs(i - from);
+      const at = sink + steps * DELIVER_STAGGER_MS;
+      const force =
+        DELIVER_SWELL_FLOOR + (1 - DELIVER_SWELL_FLOOR) * Math.exp(-steps * DELIVER_SWELL_FALLOFF);
+      later(() => {
+        springsRef.current[i]?.start({
+          x: away[i] * force * fontSize * DELIVER_SPREAD_EM,
+          y: -force * fontSize * DELIVER_RISE_EM,
+          rotation: tilts[i] * DELIVER_TILT_DEG,
+          scale: 1 + force * DELIVER_SWELL,
+        });
+      }, at);
+      later(() => springsRef.current[i]?.start(REST), at + DELIVER_HOLD_MS);
+      end = Math.max(end, at + DELIVER_HOLD_MS);
+    });
+    later(() => {
+      busyRef.current = false;
+    }, end);
   };
 
   const pull = (index: number, x: number, y: number, fontSize: number) => {
@@ -1787,7 +1791,10 @@ export default function PlayfulText({ text, variant, className, autoPlayDelay }:
     else if (variant === "cushion") cushion();
     else if (variant === "web") tug();
     else if (variant === "respond") nod();
-    else if (variant === "deliver") deliver(0);
+    else if (variant === "deliver") {
+      const rect = rootRef.current?.getBoundingClientRect();
+      if (rect) deliver(rect.left + rect.width / 2);
+    }
   };
 
   const followsPointer =
@@ -1848,7 +1855,7 @@ export default function PlayfulText({ text, variant, className, autoPlayDelay }:
     armedRef.current = true;
     if (followsPointer || e.pointerType !== "mouse" || reducedMotion()) return;
     if (variant === "deliver") {
-      if (!busyRef.current) deliverFrom(e.clientX);
+      if (!busyRef.current) deliver(e.clientX);
       return;
     }
     const measured = measure();
@@ -1924,6 +1931,12 @@ export default function PlayfulText({ text, variant, className, autoPlayDelay }:
       return;
     }
     if (variant === "cushion" && !busyRef.current && !reducedMotion()) sinkAt(e.clientX);
+    if (variant === "deliver" && !reducedMotion()) {
+      clearTimers();
+      busyRef.current = false;
+      sunkAtRef.current = performance.now();
+      recede(e.clientX);
+    }
     if (variant !== "press" || reducedMotion()) return;
     pressingRef.current = true;
     reboundAtRef.current = performance.now() + PRESS_HOLD_MS;
@@ -1939,6 +1952,7 @@ export default function PlayfulText({ text, variant, className, autoPlayDelay }:
   const onPointerCancel = (e: PointerEvent) => {
     if (variant === "free" || variant === "web" || variant === "place") release();
     if (variant === "press") letGo(e, false);
+    if (variant === "deliver") for (const spring of springsRef.current) spring.start(REST);
   };
 
   const onPointerMove = (e: PointerEvent) => {
@@ -2130,8 +2144,10 @@ export default function PlayfulText({ text, variant, className, autoPlayDelay }:
     if (variant === "lift") wave(e.clientX);
     else if (variant === "break") shatter(e.clientX);
     else if (variant === "facets") playFacet(facetAt(e.clientX));
-    else if (variant === "deliver") deliverFrom(e.clientX);
-    else if (variant !== "web" && !draggedRef.current && !heldOpenRef.current) play();
+    else if (variant === "deliver") {
+      deliver(e.clientX, performance.now() - sunkAtRef.current);
+      sunkAtRef.current = 0;
+    } else if (variant !== "web" && !draggedRef.current && !heldOpenRef.current) play();
     draggedRef.current = false;
   };
 
