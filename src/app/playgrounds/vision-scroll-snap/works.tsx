@@ -28,8 +28,8 @@ export default function Works() {
               imageWidth={6000}
               imageHeight={4500}
               videoSrc="/videos/mockups/vision-scroll-snap-mockup.mp4"
-              what="創作・アート系画像を全画面表示してスクロールスナップで切り替えるサンプル"
-              why="scroll-snap-typeの挙動を試すフロントエンド練習として制作しました。創作・アート系の画像を全画面で見せ、スクロールで切り替えるビジュアル訴求のセクションへの応用を想定しています。"
+              what="画像を全画面表示してスクロールスナップで切り替えるサンプル"
+              why="scroll-snap-typeの挙動を試すフロントエンド練習として制作しました。画像を全画面で見せ、スクロールで切り替えるビジュアル訴求のセクションへの応用を想定しています。"
               how={
                 <>
                   CSSのscroll-snap-typeを用い、全画面画像がスクロールに連動して切り替わる構成にしました。JavaScriptに頼らずネイティブのスクロール挙動でスナップさせることで、軽量かつ滑らかな切り替えを実現しています。
