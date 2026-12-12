@@ -41,7 +41,7 @@
     "esbuild": "^0.28.2",
     "lefthook": "^2.3.2",
     "lint-staged": "^17.7.0",
-    "oxfmt": "^0.77.0",
+    "oxfmt": "^0.82.0",
     "oxlint": "^1.97.0",
     "stylelint": "^18.2.0",
     "stylelint-config-recommended": "^19.1.0",
