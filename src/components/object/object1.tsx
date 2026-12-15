@@ -1,12 +1,10 @@
-import { object1, object1Orb } from "@/components/object/object1.css";
-import { objectGrain } from "@/components/object/objectGrain.css";
-import clsx from "clsx";
+import { object1 } from "@/components/object/object1.css";
+import ObjectSoul from "@/components/object/objectSoul";
 
 export default function Object1() {
   return (
-    <div className={clsx(object1)}>
-      <div className={clsx(object1Orb)} aria-hidden />
-      <div className={clsx(objectGrain)} aria-hidden />
+    <div className={object1}>
+      <ObjectSoul />
     </div>
   );
 }

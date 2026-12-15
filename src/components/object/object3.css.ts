@@ -1,3 +1,4 @@
+import { soulCore, soulMid, soulPace, soulRim, soulVeil } from "@/components/object/objectSoul.css";
 import { LAYER } from "@/styles/layers";
 import { breakpoints } from "@/styles/styles.css";
 import { keyframes, style } from "@vanilla-extract/css";
@@ -16,6 +17,13 @@ export const object3 = style({
   width: "clamp(300px,28vw,460px)",
   height: "clamp(300px,28vw,460px)",
   overflow: "hidden",
+  vars: {
+    [soulCore]: "#ffecfb",
+    [soulMid]: "rgb(182, 53, 202)",
+    [soulVeil]: "rgb(240, 218, 246)",
+    [soulRim]: "rgb(250, 208, 244)",
+    [soulPace]: "17s",
+  },
   animationName: animateObject3,
   animationDuration: "24s",
   animationTimingFunction: "ease-in-out",
@@ -33,11 +41,4 @@ export const object3 = style({
       display: "none",
     },
   },
-});
-export const object3Orb = style({
-  position: "absolute",
-  inset: 0,
-  filter: "blur(4px)",
-  borderRadius: "inherit",
-  background: `radial-gradient(rgba(182, 53, 202, 0.9), rgba(234, 234, 234, 1))`,
 });
