@@ -281,6 +281,9 @@ const profileImageSquircle = (width: number) =>
   squircleCorners(width, width * 1.5, profileImageRadius(width));
 // 角丸の写真は四角の端より見た目の端が内側にあるので、写真の上下に揃えるテキストは角の 45° の位置まで寄せる
 const cornerInset = (radius: number) => Math.round(radius * (1 - Math.SQRT1_2));
+const PROFILE_CONTENT_EXTRA_INSET = 6;
+const profileContentInset = (width: number) =>
+  cornerInset(profileImageRadius(width)) + PROFILE_CONTENT_EXTRA_INSET;
 
 export const profileContent = style({
   paddingBottom: 44,
@@ -292,16 +295,16 @@ export const profileContent = style({
       display: "flex",
       flexDirection: "column",
       alignItems: "flex-end",
-      paddingTop: cornerInset(profileImageRadius(PROFILE_IMAGE_WIDTH.lg)),
-      paddingBottom: cornerInset(profileImageRadius(PROFILE_IMAGE_WIDTH.lg)),
+      paddingTop: profileContentInset(PROFILE_IMAGE_WIDTH.lg),
+      paddingBottom: profileContentInset(PROFILE_IMAGE_WIDTH.lg),
     },
     [breakpoints["md"]]: {
-      paddingTop: cornerInset(profileImageRadius(PROFILE_IMAGE_WIDTH.md)),
-      paddingBottom: cornerInset(profileImageRadius(PROFILE_IMAGE_WIDTH.md)),
+      paddingTop: profileContentInset(PROFILE_IMAGE_WIDTH.md),
+      paddingBottom: profileContentInset(PROFILE_IMAGE_WIDTH.md),
     },
     [breakpoints["sm"]]: {
-      paddingTop: cornerInset(profileImageRadius(PROFILE_IMAGE_WIDTH.sm)),
-      paddingBottom: cornerInset(profileImageRadius(PROFILE_IMAGE_WIDTH.sm)),
+      paddingTop: profileContentInset(PROFILE_IMAGE_WIDTH.sm),
+      paddingBottom: profileContentInset(PROFILE_IMAGE_WIDTH.sm),
     },
   },
 });
