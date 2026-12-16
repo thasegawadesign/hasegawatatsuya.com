@@ -13,6 +13,7 @@ import {
   LIQUID_VERTEX_SHADER,
 } from "@/components/liquidShaderBackground/liquidShaderGlsl";
 import { bgmTempo, sampleBgmLevels } from "@/lib/bgmReactive";
+import { advanceRestPhase, EXHALE_END, lungVolume, sampleScrollFill } from "@/lib/breath";
 import { getCanvasPixelRatio } from "@/lib/canvasPixelRatio";
 import { notifyLiquidBackgroundReveal } from "@/lib/liquidBackgroundReveal";
 import { LIQUID_BOOT_CANVAS_ID } from "@/lib/liquidBootCanvasId";
@@ -33,6 +34,11 @@ const SMOOTH_FRAMES_TO_REVEAL = 4;
 const SMOOTH_FRAME_GAP_MS = 34;
 const MIN_REVEAL_AT_MS = 800;
 const MAX_REVEAL_WAIT_MS = 1000;
+const BREATH_REST_PERIOD_S = 6.5;
+const BREATH_REST_DEPTH = 0.025;
+const BREATH_SCROLL_DEPTH = 0.08;
+const BREATH_SCROLL_TEMPO = 0.5;
+
 // boot と Three は同じ絵を描いても、ドライバや精度の差で引き継ぎの瞬間にわずかに揺れる。消し切れない揺れを隠すより、
 // 心臓が打ち始めたように二拍打たせて意図した動きにする。二拍目の間と強さは毎回少し揺らし、機械的に見せない
 const HEARTBEAT_DURATION = 1.2;
@@ -119,6 +125,19 @@ function smoothPointerToward(current: THREE.Vector2, target: THREE.Vector2, delt
 
 function decayPointerStrength(uPointerStrength: { value: number }, delta: number) {
   uPointerStrength.value *= Math.exp(-delta * 2.05);
+}
+
+function advanceBreath(
+  out: { x: number; y: number },
+  breath: { phase: number },
+  delta: number,
+  motion: number,
+) {
+  const fill = sampleScrollFill() * motion;
+  breath.phase = advanceRestPhase(breath.phase, (delta * motion) / BREATH_REST_PERIOD_S, fill);
+  const resting = BREATH_REST_DEPTH * lungVolume(breath.phase) * (1 - fill);
+  out.x = (resting + BREATH_SCROLL_DEPTH * fill) * motion;
+  out.y = fill;
 }
 
 function hasDrawableSize(el: HTMLElement) {
@@ -213,6 +232,8 @@ export default function LiquidShaderBackground() {
     // BGM 停止中は全成分 0 で、シェーダーは BGM 反応を入れる前と同じ絵になる
     const uBgm = { value: new THREE.Vector4() };
     const uBgmFlash = { value: new THREE.Vector3(0.5, 0.5, 0) };
+    const uBreath = { value: new THREE.Vector2() };
+    const breath = { phase: EXHALE_END };
 
     const material = new THREE.RawShaderMaterial({
       vertexShader: LIQUID_VERTEX_SHADER,
@@ -228,6 +249,7 @@ export default function LiquidShaderBackground() {
         uShockStrength,
         uBgm,
         uBgmFlash,
+        uBreath,
       },
       depthTest: false,
       depthWrite: false,
@@ -277,6 +299,8 @@ export default function LiquidShaderBackground() {
       advanceShockwave(uShockAge, uShockStrength, delta);
       sampleBgmLevels(uBgm.value, uBgmFlash.value, delta, motion > 0);
       uTime.value += delta * motion * bgmTempo();
+      advanceBreath(uBreath.value, breath, delta, motion);
+      uTime.value += delta * uBreath.value.y * BREATH_SCROLL_TEMPO;
       // groove を時間の進みに足した後で重ねる（拍動で流れまで速めると、打つというより早送りに見える）
       if (heartbeatAge !== null) {
         heartbeatAge += delta;
