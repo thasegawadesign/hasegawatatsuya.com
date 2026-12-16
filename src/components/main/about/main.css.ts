@@ -238,7 +238,6 @@ export const profileLinkBox = style({
   zIndex: 20,
   display: "flex",
   justifyContent: "center",
-  gap: 16,
   marginTop: 140,
   marginRight: "auto",
   marginBottom: "clamp(40px, 4vw, 58px)",
@@ -246,24 +245,44 @@ export const profileLinkBox = style({
   width: "fit-content",
   "@media": {
     [breakpoints["sm"]]: {
-      gap: 12,
       marginTop: 80,
     },
   },
 });
 export const profileLink = style({
   display: "block",
-  transition: `scale ${DURATION_M}s ${CUBIC_BEZIER}`,
+  // gap で空けると、隙間ではどれも指していない状態になり、隣へ移るたびに全体が戻りかける
+  paddingInline: 8,
+  // 列から一瞬外れただけで戻り始めると明滅するので、戻る向きだけ遅らせる
+  transition: `opacity ${DURATION_M}s ${CUBIC_BEZIER} 0.16s`,
   border: "none",
   backgroundColor: "transparent",
   cursor: "pointer",
-  ":focus-visible": {
-    scale: 1.28,
+  // 指しているものを薄くすると押せなく見えるので、指していない側を引かせる
+  selectors: {
+    [`${profileLinkBox}:has(&:focus-visible) &:not(:focus-visible)`]: {
+      opacity: 0.5,
+      transitionDelay: "0s",
+    },
+    "&:focus-visible": {
+      transitionDelay: "0s",
+      transitionDuration: "0.4s",
+    },
   },
   "@media": {
+    [breakpoints["sm"]]: {
+      paddingInline: 6,
+    },
     [hoverable]: {
-      ":hover": {
-        scale: 1.28,
+      selectors: {
+        [`${profileLinkBox}:has(&:hover) &:not(:hover)`]: {
+          opacity: 0.5,
+          transitionDelay: "0s",
+        },
+        "&:hover": {
+          transitionDelay: "0s",
+          transitionDuration: "0.4s",
+        },
       },
     },
   },
