@@ -6,10 +6,11 @@ import {
   worksLink,
   worksLinkHovered,
 } from "@/components/main/home/main.css";
+import { addIconBreath, type IconBreath } from "@/lib/iconBreath";
 import clsx from "clsx";
 import Image from "next/image";
 import Link from "next/link";
-import { type ComponentProps, useState } from "react";
+import { type ComponentProps, useEffect, useRef, useState } from "react";
 
 interface WorksIconLinkProps extends ComponentProps<typeof Link> {
   iconSrc: string;
@@ -25,6 +26,22 @@ export default function WorksIconLink({
   ...props
 }: WorksIconLinkProps) {
   const [hovered, setHovered] = useState(false);
+  const frameRef = useRef<HTMLSpanElement>(null);
+  const breathRef = useRef<IconBreath | null>(null);
+
+  useEffect(() => {
+    if (!frameRef.current) return;
+    const breath = addIconBreath(frameRef.current);
+    breathRef.current = breath;
+    return () => {
+      breath?.remove();
+      breathRef.current = null;
+    };
+  }, []);
+
+  useEffect(() => {
+    breathRef.current?.setHeld(hovered);
+  }, [hovered]);
 
   return (
     <Link
@@ -47,7 +64,7 @@ export default function WorksIconLink({
         onBlur?.(event);
       }}
     >
-      <span className={worksIconFrame}>
+      <span className={worksIconFrame} ref={frameRef}>
         <Image src={iconSrc} width={160} height={160} className={clsx(worksIcon)} alt="" />
       </span>
     </Link>
