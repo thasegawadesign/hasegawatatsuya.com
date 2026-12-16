@@ -181,9 +181,12 @@ export const aboutSection = style({
 
 export const description = style({
   transformOrigin: "right bottom",
+  marginInline: "auto",
   marginBottom: 60,
   padding: "0 4vw",
-  textAlign: "center",
+  width: "fit-content",
+  textAlign: "justify",
+  textAlignLast: "justify",
   lineHeight: 1.7,
   letterSpacing: "-0.04em",
   color: vars.color.text,
@@ -191,8 +194,11 @@ export const description = style({
   fontWeight: 300,
   "@media": {
     [breakpoints["lg"]]: {
+      marginInline: 0,
       paddingLeft: CONTENT_LEFT.lg,
+      width: "auto",
       textAlign: "left",
+      textAlignLast: "auto",
     },
     [breakpoints["md"]]: {
       paddingLeft: CONTENT_LEFT.md,
@@ -201,6 +207,16 @@ export const description = style({
       paddingLeft: CONTENT_LEFT.sm,
       marginBottom: 28,
       lineHeight: 1.6,
+    },
+  },
+});
+export const descriptionLead = style({
+  display: "block",
+  marginInline: "auto",
+  width: "fit-content",
+  "@media": {
+    [breakpoints["lg"]]: {
+      display: "inline",
     },
   },
 });
