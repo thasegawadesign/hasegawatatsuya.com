@@ -5,6 +5,7 @@ import {
   address,
   contactSection,
   description,
+  descriptionLead,
   emailButton,
   emailButtonHover,
   emailTextBox,
@@ -193,24 +194,25 @@ export default function Main() {
         <section id="about" className={clsx(aboutSection)}>
           <h2 className={clsx(roboto.className, sectionHeading)}>About</h2>
           <p ref={descriptionRef} className={clsx(description)}>
-            Webデザイナー、
-            <br className={mobileBr} />
-            フロントエンドエンジニア <br className={mobileBr} />
+            <span className={descriptionLead}>
+              Webデザイナー、
+              <br className={mobileBr} />
+              フロントエンドエンジニア <br className={mobileBr} />
+            </span>
             長谷川 達也の
             <br className={mobileBr} />
             ポートフォリオです。
             <br className={mobileBr} />
-            <br className={clsx(desktopBr)} />
             何度でも触れたくなる
             <br className={mobileBr} />
+            <br className={clsx(desktopBr)} />
             インタフェースを探求しています。
             <br className={mobileBr} />
-            <br className={clsx(desktopBr)} />
             指先から生まれたものが
             <br className={mobileBr} />
+            <br className={clsx(desktopBr)} />
             手触りに変わる感動が、
             <br className={mobileBr} />
-            <br className={clsx(desktopBr)} />
             学び始めた日からの原動力です。
             <PlayfulText
               text="インタラクション大好き。"
@@ -218,7 +220,7 @@ export default function Main() {
               className={punchline}
               autoPlayDelay={350}
             />
-            <PlayfulText text="触り心地 届けます。" variant="deliver" />
+            <PlayfulText text="触り心地 届けます。" variant="deliver" className={punchline} />
           </p>
           <section className={profileSection} ref={profileRef}>
             <div className={clsx(profileContent)}>

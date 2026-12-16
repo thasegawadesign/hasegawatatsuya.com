@@ -2,8 +2,8 @@ import { advanceRestPhase, approach, INHALE_END, lungVolume, sampleScrollFill } 
 import gsap from "gsap";
 
 const REST_PERIOD_S = 4.6;
-const REST_DEPTH = 0.035;
-const SCROLL_DEPTH = 0.05;
+const REST_DEPTH = 0.08;
+const SCROLL_DEPTH = 0.13;
 const HOLD_DEPTH = 0.05;
 const HOLD_IN_S = 0.18;
 const HOLD_OUT_S = 0.5;
