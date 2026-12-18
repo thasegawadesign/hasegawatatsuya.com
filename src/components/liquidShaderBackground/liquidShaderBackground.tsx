@@ -38,7 +38,7 @@ const MIN_REVEAL_AT_MS = 800;
 const MAX_REVEAL_WAIT_MS = 1000;
 const BREATH_REST_PERIOD_S = 6.5;
 const BREATH_REST_DEPTH = 0.025;
-const BREATH_SCROLL_DEPTH = 0.08;
+const BREATH_SCROLL_DEPTH = -0.08;
 const BREATH_SCROLL_TEMPO = 0.5;
 
 // boot と本体は同じ絵を描いても、ドライバや精度の差で引き継ぎの瞬間にわずかに揺れる。消し切れない揺れを隠すより、

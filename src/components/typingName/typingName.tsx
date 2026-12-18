@@ -145,7 +145,7 @@ export default function TypingName({ jaClassName, enClassName }: TypingNameProps
         at += assembleSyllableInterval();
       }
     };
-    // useSmoothScroll が lagSmoothing(0) にしているので、遷移の準備で描画が止まっていた間の時間が GSAP の時計に一度に足される。
+    // Providers が lagSmoothing(0) にしているので、遷移の準備で描画が止まっていた間の時間が GSAP の時計に一度に足される。
     // 止まっている間に作ると開始が過去になって一瞬で終わるので、次の tick で時計が今に追いついてから作る
     const assemble = () => gsap.ticker.add(build, true);
 

@@ -3,7 +3,7 @@ import gsap from "gsap";
 
 const REST_PERIOD_S = 4.6;
 const REST_DEPTH = 0.08;
-const SCROLL_DEPTH = 0.13;
+const SCROLL_DEPTH = -0.13;
 const HOLD_DEPTH = 0.02;
 const HOLD_IN_S = 0.18;
 const HOLD_OUT_S = 0.5;

@@ -1,26 +1,13 @@
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Lenis from "lenis";
 import { useEffect } from "react";
 
-export default function useSmoothScroll() {
-  useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
-    const lenis = new Lenis();
-    const updateScrollTrigger = () => {
-      ScrollTrigger.update();
-    };
-    const removeScrollListener = lenis.on("scroll", updateScrollTrigger);
-    const onTick = (time: number) => {
-      lenis.raf(time * 1000);
-    };
-    gsap.ticker.add(onTick);
-    gsap.ticker.lagSmoothing(0);
+const PRIMARY_BUTTON = 0;
 
+export default function useInPageLinkScroll() {
+  useEffect(() => {
     const onClick = (event: MouseEvent) => {
       if (
         event.defaultPrevented ||
-        event.button !== 0 ||
+        event.button !== PRIMARY_BUTTON ||
         event.metaKey ||
         event.ctrlKey ||
         event.shiftKey ||
@@ -39,20 +26,14 @@ export default function useSmoothScroll() {
       if (!(target instanceof HTMLElement)) return;
 
       event.preventDefault();
-      lenis.scrollTo(target);
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
       if (window.location.hash !== url.hash) {
         history.pushState(null, "", `${url.pathname}${url.search}${url.hash}`);
       }
     };
 
     document.addEventListener("click", onClick, true);
-
-    return () => {
-      document.removeEventListener("click", onClick, true);
-      removeScrollListener();
-      gsap.ticker.remove(onTick);
-      gsap.ticker.lagSmoothing(500, 33);
-      lenis.destroy();
-    };
+    return () => document.removeEventListener("click", onClick, true);
   }, []);
 }
