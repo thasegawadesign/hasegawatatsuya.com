@@ -9,7 +9,7 @@ import {
 } from "@/components/typingName/typingName.css";
 import clsx from "clsx";
 import gsap from "gsap";
-import { useEffect, useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 
 const JA = "ハセガワ タツヤ";
 const EN = "Tatsuya Hasegawa";
@@ -198,7 +198,7 @@ export default function TypingName({ jaClassName, enClassName }: TypingNameProps
   }, []);
 
   // 一文字ずつ inline-block に分けるとフォントのペアカーニングが効かない
-  useEffect(() => {
+  useLayoutEffect(() => {
     let cancelled = false;
     void document.fonts.ready.then(() => {
       const line = enRef.current;
