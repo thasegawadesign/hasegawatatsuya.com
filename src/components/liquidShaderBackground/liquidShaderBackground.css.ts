@@ -23,7 +23,7 @@ export const fallbackImageAsset = style({
 });
 
 /**
- * 最初の Three 描画までは非表示。
+ * 最初の本体の描画までは非表示。
  * その間は layout の #liquid-boot-canvas が見える。
  */
 export const canvasElement = style({

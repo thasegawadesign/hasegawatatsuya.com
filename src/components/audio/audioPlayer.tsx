@@ -16,13 +16,29 @@ import clsx from "clsx";
 import { useAtom } from "jotai";
 import { useCallback, useEffect, useRef } from "react";
 
+function untilPlaying(audio: HTMLAudioElement) {
+  return new Promise<void>((resolve) => {
+    const done = () => {
+      audio.removeEventListener("playing", done);
+      audio.removeEventListener("pause", done);
+      audio.removeEventListener("error", done);
+      resolve();
+    };
+    audio.addEventListener("playing", done);
+    audio.addEventListener("pause", done);
+    audio.addEventListener("error", done);
+  });
+}
+
 export default function AudioButton() {
   const [isPlayingAudio, setIsPlayingAudio] = useAtom(isPlayingAudioAtom);
 
   const bgmAudioRef = useRef<HTMLAudioElement | null>(null);
   const getBgmAudio = () => {
     if (!bgmAudioRef.current) {
-      bgmAudioRef.current = getAudioInstance("audio");
+      const audio = getAudioInstance("audio");
+      audio.preload = "metadata";
+      bgmAudioRef.current = audio;
     }
     return bgmAudioRef.current;
   };
@@ -112,8 +128,11 @@ export default function AudioButton() {
         audio.loop = true;
         audio.volume = 0;
         connectBgmAnalyser(audio);
+        const playing = untilPlaying(audio);
         audio.play();
         setIsPlayingAudio(true);
+        await playing;
+        if (audio.paused) return;
         await fadeIn(audio, 300);
       }
     };

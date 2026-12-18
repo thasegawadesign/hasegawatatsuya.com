@@ -112,7 +112,7 @@ self.onmessage=function(e){
 };`;
 
 /**
- * React / Three より前に同期実行し、最初の paint 前にシェーダーを描く。
+ * React と本体の描画より前に同期実行し、最初の paint 前にシェーダーを描く。
  * timeOffset はリロードごとに位相を少しずらす（0〜約60秒）。
  * 最初の paint 直後はハイドレーションでメインスレッドが 1 秒近く塞がり、メインスレッドの rAF だけでは静止画に見えるため、
  * 以降の描画は Worker（OffscreenCanvas）に任せる。最初の 1 枚をメインスレッドで描くのは、
@@ -152,7 +152,7 @@ export function getLiquidBootScript(): string {
     return timeOffset+(performance.timeOrigin+performance.now()-epoch)/1000;
   }
 
-  // Three は 100vw×100vh の要素サイズで描く。innerHeight はモバイルでアドレスバー分短く、縦横比が変わって引き継ぎで絵がずれるので、同じ要素サイズを使う
+  // 本体は 100vw×100vh の要素サイズで描く。innerHeight はモバイルでアドレスバー分短く、縦横比が変わって引き継ぎで絵がずれるので、同じ要素サイズを使う
   function pixelSize(){
     var dpr=Math.min(window.devicePixelRatio||1,${MAX_CANVAS_PIXEL_RATIO});
     var cw=canvas.clientWidth||window.innerWidth|0;
