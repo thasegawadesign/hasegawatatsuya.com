@@ -9,6 +9,12 @@ const HOLD_IN_S = 0.18;
 const HOLD_OUT_S = 0.5;
 
 const INDIVIDUAL_SPREAD = 0.16;
+const CYCLE_RATE_SPREAD = 0.14;
+const CYCLE_AMP_SPREAD = 0.2;
+const CYCLE_MEMORY = 0.45;
+const SIGH_CHANCE = 0.07;
+const SIGH_AMP = 1.45;
+const SIGH_RATE = 0.8;
 const MAX_FRAME_S = 0.1;
 
 interface Breather {
@@ -17,6 +23,9 @@ interface Breather {
   phase: number;
   rate: number;
   depth: number;
+  cycleRate: number;
+  cycleAmp: number;
+  sigh: boolean;
   hold: number;
   wasHeld: boolean;
   visible: boolean;
@@ -27,6 +36,17 @@ const driver: { observer: IntersectionObserver | null } = { observer: null };
 
 function individual() {
   return 1 + (Math.random() * 2 - 1) * INDIVIDUAL_SPREAD;
+}
+
+function drift(current: number, spread: number) {
+  const fresh = 1 + (Math.random() * 2 - 1) * spread;
+  return fresh + (current - fresh) * CYCLE_MEMORY;
+}
+
+function beginCycle(breather: Breather) {
+  breather.cycleRate = drift(breather.cycleRate, CYCLE_RATE_SPREAD);
+  breather.cycleAmp = drift(breather.cycleAmp, CYCLE_AMP_SPREAD);
+  breather.sigh = !breather.sigh && Math.random() < SIGH_CHANCE;
 }
 
 function tick(_time: number, deltaMs: number) {
@@ -41,13 +61,16 @@ function tick(_time: number, deltaMs: number) {
     } else {
       if (breather.wasHeld) breather.phase = INHALE_END;
       breather.hold = approach(breather.hold, 0, dt, HOLD_OUT_S);
-      breather.phase = advanceRestPhase(breather.phase, (dt * breather.rate) / REST_PERIOD_S, fill);
+      const rate = breather.rate * breather.cycleRate * (breather.sigh ? SIGH_RATE : 1);
+      const next = advanceRestPhase(breather.phase, (dt * rate) / REST_PERIOD_S, fill);
+      if (next < breather.phase) beginCycle(breather);
+      breather.phase = next;
     }
     breather.wasHeld = breather.held;
 
     if (!breather.visible) continue;
 
-    const volume = lungVolume(breather.phase);
+    const volume = lungVolume(breather.phase) * breather.cycleAmp * (breather.sigh ? SIGH_AMP : 1);
     const filled = volume + (1 - volume) * breather.hold;
     const resting = REST_DEPTH * (filled - 0.5) * (1 - fill);
     const scale = 1 + breather.depth * (resting + SCROLL_DEPTH * fill) + HOLD_DEPTH * breather.hold;
@@ -91,6 +114,9 @@ export function addIconBreath(el: HTMLElement): IconBreath | null {
     phase: Math.random(),
     rate: individual(),
     depth: individual(),
+    cycleRate: 1,
+    cycleAmp: 1,
+    sigh: false,
     hold: 0,
     wasHeld: false,
     visible: false,
