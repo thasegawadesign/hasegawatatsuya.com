@@ -16,7 +16,6 @@ const EN = "Tatsuya Hasegawa";
 const EN_OPTICAL_KERN_EM: Record<string, number> = { Ta: -0.06 };
 const JA_GAP_BEFORE: Record<number, string> = { 1: "0.04em", 6: "-0.02em", 7: "0.01em" };
 
-// カナ1文字ごとに、同じ音の英字（EN の位置）を同時に出す。英語は名・姓の順なので Hasegawa から灯る
 const SYLLABLES: [number, number[]][] = [
   [0, [8, 9]],
   [1, [10, 11]],
@@ -29,8 +28,6 @@ const SYLLABLES: [number, number[]][] = [
 ];
 
 const LETTER_INTERVAL = 0.018;
-// 最初の集合は何が起きたか掴めるかどうかの速さで済ませ、ゆっくり見せるのは入れ替えに任せる。
-// 一定の間隔だと機械的に見えるので、人が打つような揺らぎを持たせる
 const assembleSyllableInterval = () => gsap.utils.random(0.008, 0.016);
 const ASSEMBLE_LETTER_INTERVAL = 0.004;
 const ASSEMBLE = 0.22;
@@ -67,8 +64,6 @@ export default function TypingName({ jaClassName, enClassName }: TypingNameProps
     const ARRIVE = 0.7;
     const DEPART = 0.5;
 
-    // 横と縦の動きに別々の緩急をつけると、直線ではなく弧を描いて漂うように動く。
-    // どちらの軸を先に進めるかで弧の曲がる向きが変わるので、文字ごとに入れ替える
     const pickEases = (fast: string, slow: string) =>
       Math.random() < 0.5 ? [fast, slow] : [slow, fast];
 
@@ -128,7 +123,6 @@ export default function TypingName({ jaClassName, enClassName }: TypingNameProps
     const syllableChars = ([ja, en]: [number, number[]]) =>
       [jaChars[ja], ...en.map((i) => enChars[i])].filter((el): el is Element => !!el);
 
-    // 画面の外周あたりのランダムな方向から、それぞれの位置へ集まってくる
     let tl: gsap.core.Timeline | undefined;
     let cancelled = false;
     const build = () => {
@@ -158,7 +152,6 @@ export default function TypingName({ jaClassName, enClassName }: TypingNameProps
       assemble();
     }
 
-    // 集まった後も音節を一つずつ散らしては別の方向から戻し、部品を入れ替えながら形を保ち続ける（動的平衡）
     const exchangeable = SYLLABLES.filter(([ja]) => JA[ja] !== " ");
     let visible = true;
     let exchangeCall: gsap.core.Tween | undefined;
