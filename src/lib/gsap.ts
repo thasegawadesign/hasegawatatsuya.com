@@ -20,6 +20,16 @@ function layoutTop(el: HTMLElement) {
   return top;
 }
 
+function pageViewTimeline(trigger: HTMLElement | null) {
+  if (!trigger || typeof ViewTimeline === "undefined") return null;
+  let subject: Element = trigger;
+  for (;;) {
+    const timeline = new ViewTimeline({ subject, axis: "block" });
+    if (!timeline.source || timeline.source === document.scrollingElement) return timeline;
+    subject = timeline.source;
+  }
+}
+
 function staggerIn(items: NodeListOf<HTMLElement>) {
   gsap.set(items, { ...INVIEW_FROM });
   ScrollTrigger.batch(items, {
@@ -120,6 +130,14 @@ export const gsapAnimation = {
   parallaxRange(triggerRef: GsapRef, targetRef: GsapRef, distance: number) {
     const mm = gsap.matchMedia();
     mm.add(`(min-width: ${PARALLAX_ENABLE_MIN_WIDTH + 1}px)`, () => {
+      const timeline = pageViewTimeline(triggerRef.current);
+      if (timeline && targetRef.current) {
+        const animation = targetRef.current.animate(
+          { transform: [`translateY(${-distance}px)`, `translateY(${distance}px)`] },
+          { timeline, rangeStart: "cover 0%", rangeEnd: "cover 100%", fill: "both" },
+        );
+        return () => animation.cancel();
+      }
       gsap.fromTo(
         targetRef.current,
         { y: -distance },
