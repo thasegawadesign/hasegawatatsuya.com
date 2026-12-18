@@ -606,7 +606,6 @@ export const worksItem = style({
       zIndex: 0,
       borderRadius: "inherit",
       backgroundColor: "rgba(255, 255, 255, 0.12)",
-      backdropFilter: "blur(8px)",
       WebkitMaskBoxImage: SECTION_SQUIRCLE_MASK,
       pointerEvents: "none",
       content: '""',
@@ -629,7 +628,6 @@ export const worksItem = style({
       selectors: {
         "&::before": {
           backgroundColor: "transparent",
-          backdropFilter: "none",
         },
       },
     },

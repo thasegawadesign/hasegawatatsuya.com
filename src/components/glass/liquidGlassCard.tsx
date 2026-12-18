@@ -11,6 +11,7 @@ import {
   rimBase,
 } from "@/components/glass/glass.css";
 import { LiquidGlassFilter } from "@/components/glass/liquidGlassFilter";
+import { registerBlurredBackdrop } from "@/lib/blurredBackdrop";
 import clsx from "clsx";
 import { useId, useLayoutEffect, useRef } from "react";
 
@@ -57,6 +58,7 @@ function distanceToEdge(x: number, y: number, width: number, height: number) {
 
 export function LiquidGlassCard({ children, className }: LiquidGlassCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
+  const backdropRef = useRef<HTMLSpanElement>(null);
   const rawFilterId = useId();
   const filterId = `liquid-glass-${rawFilterId.replace(/:/g, "")}`;
   const filterRef = useRef<SVGFilterElement>(null);
@@ -116,6 +118,11 @@ export function LiquidGlassCard({ children, className }: LiquidGlassCardProps) {
       element.style.removeProperty("--glass-refraction");
     };
   }, [cornerRadius, bezelWidth, filterId]);
+
+  useLayoutEffect(() => {
+    if (!cardRef.current || !backdropRef.current) return;
+    return registerBlurredBackdrop(cardRef.current, backdropRef.current);
+  }, []);
 
   // ページを移るとカードが作り直され、マウスを動かすまで縁の光が既定の淡さに戻って縁が消えたように見えるので、
   // 最後のカーソル位置を引き継ぐ。useEffect だと遷移の終わりまで遅れるので layout effect にする
@@ -205,7 +212,7 @@ export function LiquidGlassCard({ children, className }: LiquidGlassCardProps) {
         aberration={aberration}
       />
       <span className={glassShadow} />
-      <span className={glassBackdrop} />
+      <span ref={backdropRef} className={glassBackdrop} />
       <span className={glassRim} />
       <div className={glassContent}>{children}</div>
     </div>

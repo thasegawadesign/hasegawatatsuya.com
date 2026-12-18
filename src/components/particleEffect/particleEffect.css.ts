@@ -19,3 +19,9 @@ export const canvasContainerStyle = style({
   width: "100%",
   height: "100%",
 });
+
+export const canvasStyle = style({
+  display: "block",
+  width: "100%",
+  height: "100%",
+});

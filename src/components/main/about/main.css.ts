@@ -167,6 +167,9 @@ export const photoMagic = style({
     "html:active-view-transition &::before, html:active-view-transition &::after": {
       animationPlayState: "paused",
     },
+    "&[data-offscreen]::before, &[data-offscreen]::after": {
+      animationPlayState: "paused",
+    },
   },
   "@media": {
     [breakpoints["xl"]]: {

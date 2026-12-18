@@ -24,6 +24,7 @@ import { haptic } from "@/lib/haptic";
 import { playSfxClick } from "@/lib/playSfx";
 import { inlineVars } from "@/lib/inlineVars";
 import { getUrlLinkClassName } from "@/lib/urlLinkStyle";
+import { MAIN_VISUAL_SIZES } from "@/lib/preloadNextPageMainVisual";
 import clsx from "clsx";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -124,6 +125,7 @@ export default function WorksInfo(props: Props) {
               height={imageHeight}
               alt={nameJa}
               className={clsx(worksImage)}
+              sizes={MAIN_VISUAL_SIZES}
               priority
             />
           )}

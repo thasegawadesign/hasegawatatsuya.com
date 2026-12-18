@@ -1,4 +1,4 @@
-import { Cormorant, Noto_Sans_JP, Roboto } from "next/font/google";
+import { Cormorant, Roboto } from "next/font/google";
 import localFont from "next/font/local";
 
 export const yakuHanJP = localFont({
@@ -63,9 +63,13 @@ export const notoSerifJP = localFont({
   variable: "--font-noto-serif-jp",
 });
 
-export const notoSansJP = Noto_Sans_JP({
-  subsets: ["latin"],
-  weight: ["200", "300", "400"],
+// ウェイトを範囲（200 400）で宣言すると、中間の指定が補間されて見え方が変わる
+export const notoSansJP = localFont({
+  src: [
+    { path: "../fonts/notosansjp/NotoSansJP-site.woff2", weight: "200", style: "normal" },
+    { path: "../fonts/notosansjp/NotoSansJP-site.woff2", weight: "300", style: "normal" },
+    { path: "../fonts/notosansjp/NotoSansJP-site.woff2", weight: "400", style: "normal" },
+  ],
   display: "swap",
   preload: true,
   adjustFontFallback: false,

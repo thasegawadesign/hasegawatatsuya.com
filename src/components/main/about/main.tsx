@@ -72,6 +72,8 @@ const TILT_MAX_ANGLE = 6;
 export default function Main() {
   const [emailCopied, setEmailCopied] = useState(false);
   const tiltRef = useRef<HTMLDivElement>(null);
+  const photoMagicRef = useRef<HTMLDivElement>(null);
+  const photoOffscreenRef = useRef(false);
   const profileLinkBoxRef = useRef<HTMLUListElement>(null);
   const occupationRef = useRef(null);
   const descriptionRef = useRef(null);
@@ -118,6 +120,7 @@ export default function Main() {
       const toRotationY = gsap.quickTo(el, "rotationY", vars);
 
       const onPointerMove = (e: PointerEvent) => {
+        if (photoOffscreenRef.current) return;
         const ratioX = (e.clientX / window.innerWidth) * 2 - 1;
         const ratioY = (e.clientY / window.innerHeight) * 2 - 1;
         toRotationX(ratioY * TILT_MAX_ANGLE);
@@ -129,6 +132,21 @@ export default function Main() {
     });
 
     return () => mm.revert();
+  }, []);
+
+  useEffect(() => {
+    const el = photoMagicRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const offscreen = !entries[entries.length - 1].isIntersecting;
+        photoOffscreenRef.current = offscreen;
+        el.toggleAttribute("data-offscreen", offscreen);
+      },
+      { rootMargin: "120px" },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
 
   // View Transition 中の React は useEffect を遷移の終わりまで遅らせる
@@ -163,7 +181,7 @@ export default function Main() {
               onShare={morphProfilePhotoWithTransform}
             >
               <div className={clsx(photoBox)}>
-                <div className={clsx(photoMagic)}>
+                <div ref={photoMagicRef} className={clsx(photoMagic)}>
                   <div className={clsx(photoMagicInner)}>
                     <Image
                       src={ABOUT_PHOTO_SRC}

@@ -44,8 +44,8 @@ export const body = style({
 
 export const liquidBootCanvas = style({
   position: "fixed",
-  // オブジェクト（LAYER.orb）より手前に置くと、Three に切り替わって boot が消えるまでオブジェクトが隠れる。
-  // Three の背景（liquidShaderBackground.css）と同じ高さに置き、DOM 順で Three が上に来るようにする
+  // オブジェクト（LAYER.orb）より手前に置くと、本体の canvas に切り替わって boot が消えるまでオブジェクトが隠れる。
+  // 本体の背景（liquidShaderBackground.css）と同じ高さに置き、DOM 順で本体が上に来るようにする
   zIndex: LAYER.background,
   inset: 0,
   display: "block",
