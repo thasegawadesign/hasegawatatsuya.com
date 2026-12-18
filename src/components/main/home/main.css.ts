@@ -252,7 +252,7 @@ export const profileSection = style({
   flexDirection: "row-reverse",
   justifyContent: "center",
   placeItems: "end",
-  gap: 56,
+  gap: 50,
   margin: "0 auto",
   padding: "66px 12vw",
   maxWidth: 920,
@@ -289,7 +289,7 @@ export const profileSection = style({
     },
   },
 });
-const PROFILE_IMAGE_WIDTH = { base: 200, xl: 180, lg: 170, md: 150, sm: 120 } as const;
+const PROFILE_IMAGE_WIDTH = { base: 208, "2xl": 200, xl: 180, lg: 170, md: 150, sm: 120 } as const;
 const profileImageRadius = (width: number) => Math.round(width * 0.12);
 const profileImageSize = (width: number) => ({ width, height: width * 1.5 });
 const profileImageCorners = (width: number) => ({ borderRadius: profileImageRadius(width) });
@@ -302,8 +302,11 @@ const profileContentInset = (width: number) =>
   cornerInset(profileImageRadius(width)) + PROFILE_CONTENT_EXTRA_INSET;
 
 export const profileContent = style({
-  paddingBottom: 44,
+  paddingBottom: 46,
   "@media": {
+    [breakpoints["2xl"]]: {
+      paddingBottom: 44,
+    },
     [breakpoints["xl"]]: {
       paddingBottom: 36,
     },
@@ -343,7 +346,7 @@ export const profileName = style({
   letterSpacing: "-0.02em",
   whiteSpace: "nowrap",
   color: vars.color.text,
-  fontSize: "3.7rem",
+  fontSize: "3.85rem",
   fontWeight: 300,
   "@media": {
     [breakpoints["2xl"]]: {
@@ -365,9 +368,12 @@ export const profileOccupation = style({
   lineHeight: 1.2,
   letterSpacing: "-0.02em",
   color: vars.color.text,
-  fontSize: "1.5rem",
+  fontSize: "1.55rem",
   fontWeight: 300,
   "@media": {
+    [breakpoints["2xl"]]: {
+      fontSize: "1.5rem",
+    },
     [breakpoints["xl"]]: {
       fontSize: "1.4rem",
     },
@@ -385,8 +391,11 @@ export const profileLinkBox = style({
   display: "flex",
   marginInline: -8,
   // デスクトップは写真が高いので、ここを詰めるとテキストのまとまりが写真に対して潰れて見える
-  marginBottom: 56,
+  marginBottom: 58,
   "@media": {
+    [breakpoints["2xl"]]: {
+      marginBottom: 56,
+    },
     [breakpoints["lg"]]: {
       marginTop: "auto",
       marginBottom: 32,
@@ -437,12 +446,16 @@ export const profileLink = style({
   },
 });
 export const profileLinkIcon = style({
-  width: 28,
-  height: 28,
+  width: 29,
+  height: 29,
   color: vars.color.text,
   userSelect: "none",
   pointerEvents: "none",
   "@media": {
+    [breakpoints["2xl"]]: {
+      width: 28,
+      height: 28,
+    },
     [breakpoints["sm"]]: {
       width: 22,
       height: 22,
@@ -462,7 +475,7 @@ export const profileMore = style({
   textDecoration: "none",
   letterSpacing: "0.04em",
   color: vars.color.text,
-  fontSize: "1.6rem",
+  fontSize: "1.65rem",
   fontWeight: 300,
   ":before": {
     position: "absolute",
@@ -499,12 +512,13 @@ export const profileImageWrapper = style({
   position: "relative",
   // About の写真（2:3）と比率をそろえ、View Transition で歪まないように縮ませない
   flexShrink: 0,
-  marginLeft: -140,
+  marginLeft: -132,
   ...profileImageSize(PROFILE_IMAGE_WIDTH.base),
   overflow: "hidden",
   "@media": {
     [breakpoints["2xl"]]: {
       marginLeft: -120,
+      ...profileImageSize(PROFILE_IMAGE_WIDTH["2xl"]),
     },
     [breakpoints["xl"]]: {
       marginLeft: -96,
@@ -526,6 +540,7 @@ export const profileImageContainer = style({
   height: "100%",
   overflow: "hidden",
   "@media": {
+    [breakpoints["2xl"]]: profileImageSquircle(PROFILE_IMAGE_WIDTH["2xl"]),
     [breakpoints["xl"]]: profileImageSquircle(PROFILE_IMAGE_WIDTH.xl),
     [breakpoints["lg"]]: profileImageSquircle(PROFILE_IMAGE_WIDTH.lg),
     [breakpoints["md"]]: profileImageSquircle(PROFILE_IMAGE_WIDTH.md),
@@ -546,6 +561,7 @@ export const profileImage = style({
   height: "auto",
   userSelect: "none",
   "@media": {
+    [breakpoints["2xl"]]: profileImageCorners(PROFILE_IMAGE_WIDTH["2xl"]),
     [breakpoints["xl"]]: profileImageCorners(PROFILE_IMAGE_WIDTH.xl),
     [breakpoints["lg"]]: profileImageCorners(PROFILE_IMAGE_WIDTH.lg),
     [breakpoints["md"]]: profileImageCorners(PROFILE_IMAGE_WIDTH.md),
