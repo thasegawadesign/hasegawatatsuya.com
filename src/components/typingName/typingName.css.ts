@@ -17,6 +17,7 @@ export const char = style({
     // 遷移直後の描画で一瞬だけ完成形が見えてしまうのを防ぐ
     "(prefers-reduced-motion: no-preference)": {
       opacity: 0,
+      willChange: "transform",
     },
   },
 });
