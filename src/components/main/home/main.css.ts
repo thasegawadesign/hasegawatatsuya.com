@@ -190,7 +190,7 @@ export const description = style({
   lineHeight: 1.7,
   letterSpacing: "-0.04em",
   color: vars.color.text,
-  fontSize: "clamp(1.8rem, 0.72vw + 1.12rem, 2.24rem)",
+  fontSize: "clamp(1.8rem, 0.72vw + 1.12rem, 2.32rem)",
   fontWeight: 300,
   "@media": {
     [breakpoints["lg"]]: {
@@ -668,9 +668,12 @@ export const worksName = style({
   lineHeight: "1.4em",
   letterSpacing: "-0.06em",
   color: vars.color.text,
-  fontSize: "1.7rem",
+  fontSize: "1.8rem",
   fontWeight: 400,
   "@media": {
+    [breakpoints["2xl"]]: {
+      fontSize: "1.7rem",
+    },
     [breakpoints["lg"]]: {
       fontSize: "1.6rem",
     },
