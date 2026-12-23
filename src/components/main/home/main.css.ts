@@ -190,7 +190,7 @@ export const description = style({
   lineHeight: 1.7,
   letterSpacing: "-0.04em",
   color: vars.color.text,
-  fontSize: "clamp(1.8rem, 0.72vw + 1.12rem, 2.32rem)",
+  fontSize: "clamp(1.8rem, 0.72vw + 1.12rem, 2.30rem)",
   fontWeight: 300,
   "@media": {
     [breakpoints["lg"]]: {
