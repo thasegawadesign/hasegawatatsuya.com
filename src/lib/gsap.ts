@@ -63,6 +63,12 @@ export const gsapAnimation = {
       },
     );
   },
+  inviewInitial(refs: GsapRef[]) {
+    gsap.set(
+      refs.flatMap((ref) => ref.current ?? []),
+      { ...INVIEW_FROM },
+    );
+  },
   inview(ref: GsapRef, { clearTransform = false }: { clearTransform?: boolean } = {}) {
     gsap.fromTo(
       ref.current,

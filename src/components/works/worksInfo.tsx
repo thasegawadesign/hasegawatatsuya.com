@@ -26,7 +26,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useLayoutEffect, useRef } from "react";
 
 interface Props {
   readonly nameJa: string;
@@ -72,10 +72,25 @@ export default function WorksInfo(props: Props) {
   const worksTimeRef = useRef(null);
   const worksURLRef = useRef(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
 
     const parallax = gsapAnimation.parallaxRange(containerRef, parallaxRef, 80);
+    gsapAnimation.inviewInitial([
+      hgroupRef,
+      worksWhatRef,
+      worksWhyRef,
+      worksHowRef,
+      worksRoleRef,
+      worksTimeRef,
+      worksURLRef,
+    ]);
+
+    return () => parallax.revert();
+  }, []);
+
+  // useLayoutEffect の時点では遷移元のスクロール位置が残っていて、画面外の要素まで inview と判定される
+  useEffect(() => {
     gsapAnimation.inview(hgroupRef);
     gsapAnimation.inview(worksWhatRef);
     gsapAnimation.inview(worksWhyRef);
@@ -83,8 +98,6 @@ export default function WorksInfo(props: Props) {
     gsapAnimation.inview(worksRoleRef);
     gsapAnimation.inview(worksTimeRef);
     gsapAnimation.inview(worksURLRef);
-
-    return () => parallax.revert();
   }, []);
 
   return (
