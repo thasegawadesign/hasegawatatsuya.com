@@ -81,7 +81,7 @@ export const nameJa = style({
 export const nameEn = style({
   position: "relative",
   zIndex: 30,
-  background: `linear-gradient(180deg, #476bc7 0%, #7996b3 40%, ${vars.color.text} 50%)`,
+  background: `linear-gradient(180deg, #5f83d9 0%, #a3bad3 38%, ${vars.color.text} 58%)`,
   padding: "0 16px",
   width: "fit-content",
   height: "1.2em",
