@@ -46,6 +46,7 @@ import { FaFacebook, FaXTwitter } from "react-icons/fa6";
 import { IoMail } from "react-icons/io5";
 
 import { cormorant, roboto } from "@/app/fonts";
+import FeaturedList from "@/components/featuredList/featuredList";
 import PlayfulText from "@/components/playfulText/playfulText";
 import { punchline } from "@/components/playfulText/playfulText.css";
 import PlaygroundsList from "@/components/playgroundsList/playgroundsList";
@@ -350,6 +351,10 @@ export default function Main() {
               </ViewTransition>
             </div>
           </section>
+        </section>
+        <section id="picks" className={clsx(worksSection)}>
+          <h2 className={clsx(roboto.className, sectionHeading)}>Picks</h2>
+          <FeaturedList />
         </section>
         <section id="works" className={clsx(worksSection)}>
           <h2 className={clsx(roboto.className, sectionHeading)}>Works</h2>

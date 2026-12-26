@@ -3,7 +3,7 @@ import { edgeMedia, HAMBURGER_EDGE_KEYS, type SiteEdge } from "@/styles/siteEdge
 import { vars } from "@/styles/styles.css";
 import { keyframes, style } from "@vanilla-extract/css";
 
-const AUDIO_BUTTON_SIZE = 20;
+export const AUDIO_BUTTON_SIZE = 20;
 // ハンバーガーを出す幅では、ガラスのカードの端からの基準値で右下に置く（右端は右上のハンバーガーと揃う）。
 // 下はハンバーガーのようにロゴへ合わせて下げる理由がないので、上の基準値をそのまま使う
 // 円は右端が 1 点しかなく、横線のハンバーガーと数値で揃えると内側に見えるので、その分だけ外へ出す

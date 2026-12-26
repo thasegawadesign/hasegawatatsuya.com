@@ -5,6 +5,7 @@ import { isOpenHamburgerMenuAtom } from "@/atoms/isOpenHamburgerMenuAtom";
 import { hamburgerSlot } from "@/components/hamburgerMenu/hamburgerMenu.css";
 import { HAMBURGER_BREAKPOINT } from "@/styles/siteEdge";
 import {
+  linkCount,
   mobileNav,
   mobileNavCross,
   mobileNavCrossBox,
@@ -12,6 +13,7 @@ import {
   mobileNavLinkBox,
 } from "@/components/mobileNav/mobileNav.css";
 import { haptic } from "@/lib/haptic";
+import { inlineVars } from "@/lib/inlineVars";
 import { playSfxClick } from "@/lib/playSfx";
 import { preloadAboutPhoto } from "@/lib/preloadAboutPhoto";
 import { FocusScope } from "@react-aria/focus";
@@ -24,6 +26,7 @@ import { useEffect, useRef } from "react";
 const NAV_LINKS = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
+  { href: "/#picks", label: "Picks" },
   { href: "/#works", label: "Works" },
   { href: "/#tools", label: "Tools" },
   { href: "/#play", label: "Play" },
@@ -93,7 +96,10 @@ export default function MobileNav() {
             ></button>
           </li>
         </ul>
-        <ul className={clsx(mobileNavLinkBox)}>
+        <ul
+          className={clsx(mobileNavLinkBox)}
+          style={inlineVars({ [linkCount]: String(NAV_LINKS.length) })}
+        >
           {NAV_LINKS.map((link, index) => (
             <li key={link.href}>
               <Link
